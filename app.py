@@ -233,6 +233,70 @@ st.markdown(
         color: #CBD5E1 !important;
     }
 
+
+/* ===== FIX UPLOADER VISIBILITY ===== */
+
+[data-testid="stFileUploaderDropzone"] {
+    background-color: #172943 !important;
+    border: 2px dashed #60A5FA !important;
+    border-radius: 12px !important;
+}
+
+[data-testid="stFileUploaderDropzone"] * {
+    color: #FFFFFF !important;
+}
+
+[data-testid="stFileUploaderDropzone"] button {
+    background-color: #2563EB !important;
+    color: #FFFFFF !important;
+    border: 1px solid #60A5FA !important;
+}
+
+/* ===== FIX INFO AND ALERT BOXES ===== */
+
+[data-testid="stAlert"] {
+    background-color: #172943 !important;
+    border: 1px solid #60A5FA !important;
+    border-radius: 12px !important;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] div,
+[data-testid="stAlert"] span {
+    color: #FFFFFF !important;
+}
+
+/* ===== FIX SIDEBAR INFO CARD ===== */
+
+[data-testid="stSidebar"] [data-testid="stAlert"] {
+    background-color: #1E3554 !important;
+    border: 1px solid #60A5FA !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stAlert"] * {
+    color: #FFFFFF !important;
+}
+
+/* ===== FIX MODEL NAME BADGE ===== */
+
+[data-testid="stSidebar"] code {
+    background-color: #334B6B !important;
+    color: #FFFFFF !important;
+    padding: 4px 8px !important;
+    border-radius: 5px !important;
+}
+
+/* ===== FIX UPLOADER HELP TEXT ===== */
+
+[data-testid="stFileUploaderDropzoneInstructions"] {
+    color: #FFFFFF !important;
+}
+
+[data-testid="stFileUploaderDropzoneInstructions"] span {
+    color: #E2E8F0 !important;
+}
+
+
     </style>
     """,
     unsafe_allow_html=True,
