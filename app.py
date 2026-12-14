@@ -48,43 +48,63 @@ st.set_page_config(
 
 
 # ============================================================
-# 3. CUSTOM CSS
-# ============================================================
 
+# ============================================================
+# 3. CUSTOM CSS - ROAD DAMAGE AI PROFESSIONAL DARK THEME
+# ============================================================
 
 st.markdown(
     """
     <style>
 
-    /* MAIN BACKGROUND */
+    /* =================================
+       MAIN APPLICATION
+    ================================= */
+
     .stApp {
-        background-color: #080E1C;
-        color: #F8FAFC;
+        background: #080E1C !important;
+        color: #F8FAFC !important;
     }
 
-    /* ALL NORMAL TEXT */
+    [data-testid="stAppViewContainer"] {
+        background: #080E1C !important;
+    }
+
+    [data-testid="stMain"] {
+        background: #080E1C !important;
+    }
+
+    /* =================================
+       GLOBAL TEXT
+    ================================= */
+
     .stApp p,
     .stApp span,
     .stApp label,
-    .stApp li,
-    .stApp div[data-testid="stMarkdownContainer"] {
+    .stApp li {
         color: #E2E8F0;
     }
 
-    /* HEADINGS */
     h1, h2, h3, h4, h5, h6 {
         color: #FFFFFF !important;
-        font-weight: 700 !important;
+        font-weight: 750 !important;
     }
 
-    /* SIDEBAR */
+    [data-testid="stMarkdownContainer"] p {
+        color: #E2E8F0 !important;
+    }
+
+    [data-testid="stCaptionContainer"] p {
+        color: #B8C7DA !important;
+    }
+
+    /* =================================
+       SIDEBAR
+    ================================= */
+
     [data-testid="stSidebar"] {
-        background-color: #111B30;
-        border-right: 1px solid #334155;
-    }
-
-    [data-testid="stSidebar"] * {
-        color: #F1F5F9 !important;
+        background: #111B30 !important;
+        border-right: 1px solid #334155 !important;
     }
 
     [data-testid="stSidebar"] h1,
@@ -93,7 +113,23 @@ st.markdown(
         color: #FFFFFF !important;
     }
 
-    /* HERO SECTION */
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] span,
+    [data-testid="stSidebar"] label {
+        color: #F1F5F9 !important;
+    }
+
+    [data-testid="stSidebar"] code {
+        background: #334B6B !important;
+        color: #FFFFFF !important;
+        border-radius: 5px;
+        padding: 4px 8px;
+    }
+
+    /* =================================
+       HERO SECTION
+    ================================= */
+
     .hero {
         padding: 32px;
         border-radius: 18px;
@@ -102,7 +138,7 @@ st.markdown(
             #173B70,
             #142B49,
             #12434B
-        );
+        ) !important;
         border: 1px solid #3B82F6;
         margin-bottom: 25px;
     }
@@ -119,7 +155,10 @@ st.markdown(
         line-height: 1.7;
     }
 
-    /* SECTION TITLES */
+    /* =================================
+       SECTION TITLES
+    ================================= */
+
     .section-title {
         color: #FFFFFF !important;
         font-size: 23px;
@@ -128,179 +167,229 @@ st.markdown(
         margin-bottom: 14px;
     }
 
-    /* INFO BOX */
+    /* =================================
+       CUSTOM INFORMATION BOXES
+    ================================= */
+
     .info-box {
+        background: #172943 !important;
+        color: #FFFFFF !important;
         padding: 18px;
         border-radius: 12px;
-        background: #172943;
-        border: 1px solid #385577;
-        color: #F8FAFC !important;
-        line-height: 2;
+        border: 1px solid #60A5FA !important;
+        line-height: 1.8;
     }
 
-    .info-box b {
+    .info-box *,
+    .info-box p,
+    .info-box b,
+    .info-box span {
         color: #FFFFFF !important;
     }
 
-    /* METRIC CARDS */
-    div[data-testid="stMetric"] {
-        background: #172943;
-        padding: 18px;
-        border-radius: 13px;
-        border: 1px solid #385577;
+    /* =================================
+       STREAMLIT INFO / WARNING / SUCCESS
+    ================================= */
+
+    [data-testid="stAlert"] {
+        background: #172943 !important;
+        background-color: #172943 !important;
+        border: 1px solid #60A5FA !important;
+        border-radius: 12px !important;
     }
 
-    div[data-testid="stMetric"] label,
-    div[data-testid="stMetricLabel"] {
+    [data-testid="stAlert"] > div {
+        background: transparent !important;
+    }
+
+    [data-testid="stAlert"] [data-testid="stMarkdownContainer"],
+    [data-testid="stAlert"] [data-testid="stMarkdownContainer"] p,
+    [data-testid="stAlert"] p,
+    [data-testid="stAlert"] span,
+    [data-testid="stAlert"] strong {
+        color: #FFFFFF !important;
+        opacity: 1 !important;
+    }
+
+    /* Sidebar information boxes */
+    [data-testid="stSidebar"] [data-testid="stAlert"] {
+        background: #1E3554 !important;
+        border: 1px solid #60A5FA !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stAlert"] * {
+        color: #FFFFFF !important;
+        opacity: 1 !important;
+    }
+
+    /* =================================
+       IMAGE UPLOADER
+    ================================= */
+
+    [data-testid="stFileUploader"] {
+        background: transparent !important;
+    }
+
+    [data-testid="stFileUploaderDropzone"] {
+        background: #172943 !important;
+        background-color: #172943 !important;
+        border: 2px dashed #60A5FA !important;
+        border-radius: 12px !important;
+    }
+
+    [data-testid="stFileUploaderDropzone"] * {
+        color: #FFFFFF !important;
+    }
+
+    [data-testid="stFileUploaderDropzone"] button {
+        background: #2563EB !important;
+        color: #FFFFFF !important;
+        border: 1px solid #60A5FA !important;
+        border-radius: 8px !important;
+    }
+
+    [data-testid="stFileUploaderDropzoneInstructions"] {
+        color: #FFFFFF !important;
+    }
+
+    [data-testid="stFileUploaderDropzoneInstructions"] span,
+    [data-testid="stFileUploaderDropzoneInstructions"] small {
+        color: #E2E8F0 !important;
+    }
+
+    /* =================================
+       METRIC CARDS
+    ================================= */
+
+    div[data-testid="stMetric"] {
+        background: #172943 !important;
+        padding: 18px;
+        border-radius: 13px;
+        border: 1px solid #385577 !important;
+    }
+
+    [data-testid="stMetricLabel"],
+    [data-testid="stMetricLabel"] * {
         color: #CBD5E1 !important;
     }
 
-    div[data-testid="stMetricValue"] {
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricValue"] * {
         color: #FFFFFF !important;
         font-weight: 800 !important;
     }
 
-    /* INPUT LABELS AND DESCRIPTIONS */
-    .stApp [data-testid="stWidgetLabel"] p {
+    /* =================================
+       INPUTS AND SELECT BOXES
+    ================================= */
+
+    [data-testid="stWidgetLabel"] p {
         color: #F1F5F9 !important;
-        font-weight: 600;
+        font-weight: 650 !important;
     }
 
-    .stApp [data-testid="stCaptionContainer"] p {
-        color: #B8C7DA !important;
-    }
-
-    /* SELECT BOX AND INPUTS */
     .stApp input,
     .stApp textarea {
+        background: #FFFFFF !important;
         color: #111827 !important;
-        background-color: #FFFFFF !important;
+        border-radius: 7px !important;
     }
 
-    .stApp [data-baseweb="select"] * {
+    [data-baseweb="select"] > div {
+        background: #FFFFFF !important;
         color: #111827 !important;
     }
 
-    /* BUTTONS */
-    .stButton > button {
-        background: #2563EB;
-        color: #FFFFFF !important;
-        border: 1px solid #60A5FA;
-        border-radius: 10px;
-        font-weight: 700;
-        padding: 10px 16px;
+    [data-baseweb="select"] * {
+        color: #111827 !important;
     }
 
-    .stButton > button:hover {
-        background: #1D4ED8;
-        border-color: #93C5FD;
+    /* =================================
+       SLIDERS
+    ================================= */
+
+    [data-testid="stSlider"] {
         color: #FFFFFF !important;
     }
 
-    /* DOWNLOAD BUTTONS */
-    .stDownloadButton > button {
-        background: #0F766E;
-        color: #FFFFFF !important;
-        border: 1px solid #2DD4BF;
-        border-radius: 10px;
-        font-weight: 700;
+    [data-testid="stSlider"] label {
+        color: #F1F5F9 !important;
     }
 
-    /* ALERTS */
-    [data-testid="stAlert"] p {
-        color: #FFFFFF !important;
-    }
+    /* =================================
+       RADIO BUTTONS AND CHECKBOXES
+    ================================= */
 
-    /* DATAFRAME */
-    [data-testid="stDataFrame"] {
-        border: 1px solid #475569;
-        border-radius: 10px;
-    }
-
-    /* RADIO BUTTONS AND CHECKBOXES */
     [data-testid="stRadio"] label,
     [data-testid="stCheckbox"] label {
         color: #F1F5F9 !important;
     }
 
-    /* DIVIDERS */
+    /* =================================
+       BUTTONS
+    ================================= */
+
+    .stButton > button {
+        background: #2563EB !important;
+        color: #FFFFFF !important;
+        border: 1px solid #60A5FA !important;
+        border-radius: 10px !important;
+        font-weight: 700 !important;
+        padding: 10px 16px !important;
+    }
+
+    .stButton > button:hover {
+        background: #1D4ED8 !important;
+        border-color: #93C5FD !important;
+        color: #FFFFFF !important;
+    }
+
+    .stDownloadButton > button {
+        background: #0F766E !important;
+        color: #FFFFFF !important;
+        border: 1px solid #2DD4BF !important;
+        border-radius: 10px !important;
+        font-weight: 700 !important;
+    }
+
+    /* =================================
+       DATAFRAME AND TABLES
+    ================================= */
+
+    [data-testid="stDataFrame"] {
+        border: 1px solid #475569 !important;
+        border-radius: 10px !important;
+    }
+
+    /* =================================
+       DIVIDERS AND FOOTER
+    ================================= */
+
     hr {
         border-color: #475569 !important;
     }
 
-    /* FOOTER */
     .stApp footer {
         color: #CBD5E1 !important;
     }
 
+    /* =================================
+       LINKS
+    ================================= */
 
-/* ===== FIX UPLOADER VISIBILITY ===== */
+    .stApp a {
+        color: #60A5FA !important;
+    }
 
-[data-testid="stFileUploaderDropzone"] {
-    background-color: #172943 !important;
-    border: 2px dashed #60A5FA !important;
-    border-radius: 12px !important;
-}
-
-[data-testid="stFileUploaderDropzone"] * {
-    color: #FFFFFF !important;
-}
-
-[data-testid="stFileUploaderDropzone"] button {
-    background-color: #2563EB !important;
-    color: #FFFFFF !important;
-    border: 1px solid #60A5FA !important;
-}
-
-/* ===== FIX INFO AND ALERT BOXES ===== */
-
-[data-testid="stAlert"] {
-    background-color: #172943 !important;
-    border: 1px solid #60A5FA !important;
-    border-radius: 12px !important;
-}
-
-[data-testid="stAlert"] p,
-[data-testid="stAlert"] div,
-[data-testid="stAlert"] span {
-    color: #FFFFFF !important;
-}
-
-/* ===== FIX SIDEBAR INFO CARD ===== */
-
-[data-testid="stSidebar"] [data-testid="stAlert"] {
-    background-color: #1E3554 !important;
-    border: 1px solid #60A5FA !important;
-}
-
-[data-testid="stSidebar"] [data-testid="stAlert"] * {
-    color: #FFFFFF !important;
-}
-
-/* ===== FIX MODEL NAME BADGE ===== */
-
-[data-testid="stSidebar"] code {
-    background-color: #334B6B !important;
-    color: #FFFFFF !important;
-    padding: 4px 8px !important;
-    border-radius: 5px !important;
-}
-
-/* ===== FIX UPLOADER HELP TEXT ===== */
-
-[data-testid="stFileUploaderDropzoneInstructions"] {
-    color: #FFFFFF !important;
-}
-
-[data-testid="stFileUploaderDropzoneInstructions"] span {
-    color: #E2E8F0 !important;
-}
-
+    .stApp a:hover {
+        color: #93C5FD !important;
+    }
 
     </style>
     """,
     unsafe_allow_html=True,
 )
+
 
 
 # ============================================================
