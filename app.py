@@ -550,16 +550,14 @@ def run_detection(
     start_time = time.perf_counter()
 
     results = model.predict(
-        source=np.asarray(image.convert("RGB")),
-        conf=confidence,
-        imgsz=image_size,
-        augment=use_tta,
-        iou=0.50,
-        max_det=300,
-        device=device,
-        verbose=False,
+    source=np.asarray(image),
+    conf=confidence,
+    imgsz=image_size,
+    iou=0.45,
+    augment=True,
+    verbose=False,
+    device=0 if model.device.type == "cuda" else "cpu",
     )
-
     elapsed = time.perf_counter() - start_time
 
     detections = extract_detections(results[0])
