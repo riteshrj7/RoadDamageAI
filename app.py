@@ -51,71 +51,188 @@ st.set_page_config(
 # 3. CUSTOM CSS
 # ============================================================
 
+
 st.markdown(
     """
     <style>
+
+    /* MAIN BACKGROUND */
     .stApp {
-        background-color: #0b1020;
-        color: #e9eefb;
+        background-color: #080E1C;
+        color: #F8FAFC;
     }
 
+    /* ALL NORMAL TEXT */
+    .stApp p,
+    .stApp span,
+    .stApp label,
+    .stApp li,
+    .stApp div[data-testid="stMarkdownContainer"] {
+        color: #E2E8F0;
+    }
+
+    /* HEADINGS */
+    h1, h2, h3, h4, h5, h6 {
+        color: #FFFFFF !important;
+        font-weight: 700 !important;
+    }
+
+    /* SIDEBAR */
     [data-testid="stSidebar"] {
-        background-color: #11182b;
+        background-color: #111B30;
+        border-right: 1px solid #334155;
     }
 
+    [data-testid="stSidebar"] * {
+        color: #F1F5F9 !important;
+    }
+
+    [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] h3 {
+        color: #FFFFFF !important;
+    }
+
+    /* HERO SECTION */
     .hero {
-        padding: 28px 32px;
+        padding: 32px;
         border-radius: 18px;
-        background: linear-gradient(120deg, #172a52, #10203b, #152d34);
-        border: 1px solid #2a4165;
-        margin-bottom: 22px;
+        background: linear-gradient(
+            120deg,
+            #173B70,
+            #142B49,
+            #12434B
+        );
+        border: 1px solid #3B82F6;
+        margin-bottom: 25px;
     }
 
     .hero h1 {
-        color: #ffffff;
-        font-size: 38px;
-        margin: 0;
+        color: #FFFFFF !important;
+        font-size: 40px !important;
+        font-weight: 800 !important;
     }
 
     .hero p {
-        color: #c2d3ec;
-        font-size: 16px;
-        margin-top: 12px;
-        margin-bottom: 0;
+        color: #E2EEFF !important;
+        font-size: 17px !important;
+        line-height: 1.7;
     }
 
+    /* SECTION TITLES */
     .section-title {
-        font-size: 22px;
-        font-weight: 700;
-        margin-top: 15px;
-        margin-bottom: 10px;
+        color: #FFFFFF !important;
+        font-size: 23px;
+        font-weight: 800;
+        margin-top: 22px;
+        margin-bottom: 14px;
     }
 
+    /* INFO BOX */
     .info-box {
-        padding: 15px 18px;
+        padding: 18px;
         border-radius: 12px;
-        background: #14243d;
-        border: 1px solid #28476b;
-        margin: 10px 0;
+        background: #172943;
+        border: 1px solid #385577;
+        color: #F8FAFC !important;
+        line-height: 2;
     }
 
+    .info-box b {
+        color: #FFFFFF !important;
+    }
+
+    /* METRIC CARDS */
     div[data-testid="stMetric"] {
-        background: #152139;
-        padding: 15px;
-        border-radius: 12px;
-        border: 1px solid #273956;
+        background: #172943;
+        padding: 18px;
+        border-radius: 13px;
+        border: 1px solid #385577;
     }
 
-    .stButton > button[kind="primary"] {
-        background: #2778ed;
-        border: none;
-        color: white;
+    div[data-testid="stMetric"] label,
+    div[data-testid="stMetricLabel"] {
+        color: #CBD5E1 !important;
+    }
+
+    div[data-testid="stMetricValue"] {
+        color: #FFFFFF !important;
+        font-weight: 800 !important;
+    }
+
+    /* INPUT LABELS AND DESCRIPTIONS */
+    .stApp [data-testid="stWidgetLabel"] p {
+        color: #F1F5F9 !important;
+        font-weight: 600;
+    }
+
+    .stApp [data-testid="stCaptionContainer"] p {
+        color: #B8C7DA !important;
+    }
+
+    /* SELECT BOX AND INPUTS */
+    .stApp input,
+    .stApp textarea {
+        color: #111827 !important;
+        background-color: #FFFFFF !important;
+    }
+
+    .stApp [data-baseweb="select"] * {
+        color: #111827 !important;
+    }
+
+    /* BUTTONS */
+    .stButton > button {
+        background: #2563EB;
+        color: #FFFFFF !important;
+        border: 1px solid #60A5FA;
+        border-radius: 10px;
+        font-weight: 700;
+        padding: 10px 16px;
+    }
+
+    .stButton > button:hover {
+        background: #1D4ED8;
+        border-color: #93C5FD;
+        color: #FFFFFF !important;
+    }
+
+    /* DOWNLOAD BUTTONS */
+    .stDownloadButton > button {
+        background: #0F766E;
+        color: #FFFFFF !important;
+        border: 1px solid #2DD4BF;
+        border-radius: 10px;
         font-weight: 700;
     }
 
-    .stButton > button[kind="primary"]:hover {
-        background: #1763cf;
+    /* ALERTS */
+    [data-testid="stAlert"] p {
+        color: #FFFFFF !important;
     }
+
+    /* DATAFRAME */
+    [data-testid="stDataFrame"] {
+        border: 1px solid #475569;
+        border-radius: 10px;
+    }
+
+    /* RADIO BUTTONS AND CHECKBOXES */
+    [data-testid="stRadio"] label,
+    [data-testid="stCheckbox"] label {
+        color: #F1F5F9 !important;
+    }
+
+    /* DIVIDERS */
+    hr {
+        border-color: #475569 !important;
+    }
+
+    /* FOOTER */
+    .stApp footer {
+        color: #CBD5E1 !important;
+    }
+
     </style>
     """,
     unsafe_allow_html=True,
