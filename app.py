@@ -399,19 +399,21 @@ st.markdown(
 def available_models():
     models = {}
 
-    if not RUNS_DIR.exists():
-        return models
+    # New YOLO11s International model
+    new_model = ROOT / "models" / "best.pt"
 
-    for weight_path in RUNS_DIR.rglob("weights/best.pt"):
-        relative_name = str(weight_path.parent.parent.relative_to(RUNS_DIR))
-        models[relative_name] = weight_path
+    if new_model.exists():
+        models["YOLO11s International (80 Epochs)"] = new_model
 
-    return dict(sorted(models.items()))
+    # Existing models
+    if RUNS_DIR.exists():
+        for weight_path in RUNS_DIR.rglob("weights/best.pt"):
+            relative_name = str(
+                weight_path.parent.parent.relative_to(RUNS_DIR)
+            )
+            models[relative_name] = weight_path
 
-
-@st.cache_resource(show_spinner="Loading YOLO model...")
-def load_model(weight_path):
-    return YOLO(str(weight_path))
+    return models
 
 
 # ============================================================
@@ -588,13 +590,10 @@ if not models:
 
 model_names = list(models.keys())
 
-preferred_model = next(
-    (
-        name
-        for name in model_names
-        if "yolo11n_exp2" in name
-    ),
-    model_names[0],
+preferred_model = (
+    "YOLO11s International (80 Epochs)"
+    if "YOLO11s International (80 Epochs)" in model_names
+    else model_names[0]
 )
 
 selected_model_name = st.sidebar.selectbox(
