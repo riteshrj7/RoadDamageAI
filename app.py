@@ -416,6 +416,12 @@ def available_models():
     return models
 
 
+@st.cache_resource(show_spinner="Loading YOLO model...")
+def load_model(weight_path):
+    """Load and cache a trained YOLO model."""
+    return YOLO(str(weight_path))
+
+
 # ============================================================
 # 5. IMAGE PROCESSING
 # ============================================================
@@ -556,7 +562,7 @@ def run_detection(
     conf=confidence,
     imgsz=image_size,
     iou=0.45,
-    augment=True,
+    augment=use_tta,
     verbose=False,
     device=0 if model.device.type == "cuda" else "cpu",
     )
